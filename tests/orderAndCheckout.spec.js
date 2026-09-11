@@ -1,7 +1,5 @@
 import { test, expect } from '@playwright/test';
 import { TopLevelLinks } from '../Pages/toplevellinks';
-import { CategoriesLeftMenu } from '../Pages/categoriesleftmenu';
-import { Login } from '../Pages/login';
 import { ProductDetailsPage } from '../Pages/productdetailspage';
 import { ShoppingCartPage } from '../Pages/shoppingcartpage';
 import { CheckOut } from '../Pages/checkout';
@@ -32,24 +30,24 @@ async function clearShoppingCart(page) {
 }
 
 
-async function addtoCart(page, categoriesLeftMenu, productdetailspage, productCategory, itemtobuy, qty) {
+async function addtoCart(productdetailspage, productCategory, itemtobuy, qty) {
 
     //Clicking on product category
-    await categoriesLeftMenu.selectCategory(productCategory);
+    await productdetailspage.categoriesLeftMenu.selectCategory(productCategory);
 
     //Click on the link for the item to buy
-    await page.getByRole('link', { name: itemtobuy, exact: true }).click();
+    await productdetailspage.page.getByRole('link', { name: itemtobuy, exact: true }).click();
 
     //Making sure product page is opened
-    const headingText = await page.locator(productdetailspage.productName).innerText();
+    const headingText = await productdetailspage.page.locator(productdetailspage.productName).innerText();
     expect(headingText).toContain(itemtobuy);
 
     //Enter quantify and add to cart
 
-    await page.locator(productdetailspage.qtyInput).fill(qty);
-    await page.locator(productdetailspage.addtoCartButton).click();
-
-    await page.reload();
+    await productdetailspage.page.locator(productdetailspage.qtyInput).fill(qty);
+    //await page.locator(productdetailspage.addtoCartButton).click();
+    await productdetailspage.clickAddToCartButton();
+    await productdetailspage.page.waitForLoadState('networkidle');
 }
 
 async function paymentCreditCard(page, checkout) {
@@ -65,16 +63,11 @@ async function paymentCreditCard(page, checkout) {
 
 }
 
-test.describe('shopping Cart Tests', (page) => {
-
     test("Order and Checkout", async ({ page }) => {
 
         const topLevelLinks = new TopLevelLinks(page);
-        const categoriesLeftMenu = new CategoriesLeftMenu(page);
-        const login = new Login(page);
         const productdetailspage = new ProductDetailsPage(page);
-        const shoppingCartPage = new ShoppingCartPage(page);
-
+        
 
         // Navigate to the homepage and click on the login link
         await page.goto('https://demowebshop.tricentis.com/');
@@ -83,16 +76,10 @@ test.describe('shopping Cart Tests', (page) => {
         const isUserLoggedIn = await topLevelLinks.isUserLoggedIn()
         expect(isUserLoggedIn).toBeTruthy();
 
-        //const cartEmpty = await topLevelLinks.isShoppingcartEmpty()
+        await clearShoppingCart(page);
+        
 
-        //if (!cartEmpty) {
-
-            await clearShoppingCart(page)
-            //await page.getByAltText('Tricentis Demo Web Shop').click()
-
-        //}
-
-        await addtoCart(page, categoriesLeftMenu, productdetailspage, categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Blue Jeans", "25");
+        await addtoCart(productdetailspage, productdetailspage.categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Blue Jeans", "25");
 
 
     });
@@ -100,8 +87,6 @@ test.describe('shopping Cart Tests', (page) => {
     test("Verify product and Price Details in the cart", async ({ page }) => {
 
         const topLevelLinks = new TopLevelLinks(page);
-        const categoriesLeftMenu = new CategoriesLeftMenu(page);
-        //const login = new Login(page);
         const productdetailspage = new ProductDetailsPage(page);
         const shoppingCartPage = new ShoppingCartPage(page);
 
@@ -114,8 +99,8 @@ test.describe('shopping Cart Tests', (page) => {
 
         
         //click on Apparel category from the left menu
-        await addtoCart(page, categoriesLeftMenu, productdetailspage, categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Blue Jeans", "25");
-        await addtoCart(page, categoriesLeftMenu, productdetailspage, categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Casual Golf Belt", "25");
+        await addtoCart(productdetailspage, productdetailspage.categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Blue Jeans", "25");
+        await addtoCart(productdetailspage, productdetailspage.categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Casual Golf Belt", "25");
 
         await topLevelLinks.clickShoppingCartLink();
         await page.locator(shoppingCartPage.shoppingCart).hover();
@@ -134,15 +119,13 @@ test.describe('shopping Cart Tests', (page) => {
 
         const shoppingCartTotals = await shoppingCartPage.getShoppingCartTotals(shoppingCartItemsData)
 
-        const totalQuanities = await shoppingCartTotals.totalQuantities
-        const totalPrice = await shoppingCartTotals.totalPrice
+        const totalQuanities = shoppingCartTotals.totalQuantities
+        const totalPrice = shoppingCartTotals.totalPrice
 
         let actualShoppingCartQty = await topLevelLinks.getShoppingCartLinkQty();
 
-
         // verifying Item count displayed in shoppingCart is matching with some of quanties for each item
         expect(actualShoppingCartQty).toBe(totalQuanities)
-
 
         const cartTotalData = await shoppingCartPage.getCartTotalTableData()
 
@@ -158,8 +141,6 @@ test.describe('shopping Cart Tests', (page) => {
     test("Verify a user can purchase items and complete the checkout successfully", async ({ page }) => {
 
         const topLevelLinks = new TopLevelLinks(page);
-        const categoriesLeftMenu = new CategoriesLeftMenu(page);
-        //const login = new Login(page);
         const productdetailspage = new ProductDetailsPage(page);
         const shoppingCartPage = new ShoppingCartPage(page);
         const checkout = new CheckOut(page);
@@ -171,7 +152,7 @@ test.describe('shopping Cart Tests', (page) => {
         await clearShoppingCart(page)
 
                //click on Apparel category from the left menu
-        await addtoCart(page, categoriesLeftMenu, productdetailspage, categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Blue Jeans", "1");
+        await addtoCart(productdetailspage, productdetailspage.categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Blue Jeans", "1");
         // await addtoCart(page, categoriesLeftMenu, productdetailspage, categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Casual Golf Belt", "25");
 
         await topLevelLinks.clickShoppingCartLink();
@@ -185,32 +166,26 @@ test.describe('shopping Cart Tests', (page) => {
 
         //clicking continue button twice for moving to Shipping Address (no instore pickup)
 
-
         await page.locator(checkout.billingAddressContinueButton).click();
         //await page.getByRole('input', { value : 'Continue' }).click();
         await page.locator(checkout.shippingAddressContinueButton).click();
-
 
         //Select shipping method
 
         const shipMethodRadio = await checkout.selectShippingMethodByLabel(/Next Day Air/i);
         await shipMethodRadio.click();
 
-
         //const shippingMethodDescription = await checkout.getShippingMethodDescription('Next Day Air (40.00)');
 
         const shippingMethodLabel = await checkoutpage.shippingMethod.ShippingMethodDescription('Next Day Air')
         console.log(shippingMethodLabel)
 
-
-        // expect(shippingMethodLabel).toContainText(this.shippingMethodDescriptionMaster[shippingMethod])
         expect(checkoutpage.shippingMethod.shippingMethodDescriptionMaster['Next Day Air']).toBe(shippingMethodLabel);
 
 
         //click continue button in shipping Method screen
 
-        //await page.locator(checkout.shippingMethodContinueButton).click();
-        await checkoutpage.shippingMethod.root.getByRole('button', { name: 'Continue' }).click()
+       await checkoutpage.shippingMethod.root.getByRole('button', { name: 'Continue' }).click()
         //select Payment method
 
         const paymentMethod = await checkout.paymentMethodElement("COD");
@@ -227,7 +202,6 @@ test.describe('shopping Cart Tests', (page) => {
     test("Complete an order with Instore Pickup and Payment via Check / Money Order", async ({ page }) => {
 
         const topLevelLinks = new TopLevelLinks(page);
-        const categoriesLeftMenu = new CategoriesLeftMenu(page);
         const productdetailspage = new ProductDetailsPage(page);
         const shoppingCartPage = new ShoppingCartPage(page);
         const checkOutPages = new CheckOutPage(page);
@@ -239,7 +213,7 @@ test.describe('shopping Cart Tests', (page) => {
        
 
         //click on Apparel category from the left menu
-        await addtoCart(page, categoriesLeftMenu, productdetailspage, categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Blue Jeans", "25");
+        await addtoCart(productdetailspage, productdetailspage.categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Blue Jeans", "25");
         await topLevelLinks.clickShoppingCartLink()
 
         await page.locator(shoppingCartPage.termsOfServiceChkBox).click();
@@ -254,7 +228,4 @@ test.describe('shopping Cart Tests', (page) => {
 
     });
 
-
-
-});
 

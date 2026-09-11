@@ -11,8 +11,8 @@ export class OrderSuccessPage {
     }
 
     async validateAndExtractOrderNumber () {
-        await expect(this.pageTitle).toHaveText(/thank you/i)
-        await expect(this.successMessage).toHaveText(/Your order has been successfully processed!/i)
+        await expect(this.pageTitle).toHaveText(/^thank you$/i)
+        await expect(this.successMessage).toHaveText(/^Your order has been successfully processed!$/i)
         const orderNumberWithText = await this.orderNumberElement.textContent();
         console.log(orderNumberWithText);
 

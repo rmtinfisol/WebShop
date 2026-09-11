@@ -13,13 +13,14 @@ export class ProductDetailsPage {
         this.addtoCartButton = '//div[@class="add-to-cart-panel"]//input[@value="Add to cart"]'
         this.productOverview = '.overview'
 
-
+        this.categoriesLeftMenu = new CategoriesLeftMenu(this.page)
+        this.productLists = new ProductLists(this.page)
+    
     }
 
-    categoriesLeftMenu = new CategoriesLeftMenu(this.page)
-    productLists = new ProductLists(this.page)
+    
 
-    async addItemsToCart(categoriesLeftMenu, productLists, productCategory, itemtobuy, qty) {
+    async addItemsToCart( productCategory, itemtobuy, qty) {
 
         //Clicking on product category
         await categoriesLeftMenu.selectCategory(productCategory);
@@ -63,12 +64,17 @@ export class ProductDetailsPage {
         await expect(
             this.page.getByRole('heading', { name: itemtobuy })
         ).toContainText(itemtobuy);
-        
+
         await this.page.getByLabel('Qty:').fill(qty.toString())
 
         await this.page.locator(this.productOverview)
             .getByRole('button', { name: /Add to Cart/i }).click()
 
+    }
+
+    async clickAddToCartButton() {
+        //await this.page.getByRole('button', { name: /^Add to Cart$/i }).click();
+        await this.page.locator(this.addtoCartButton).click();
     }
 
 }
