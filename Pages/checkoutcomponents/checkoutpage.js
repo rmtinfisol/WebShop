@@ -37,7 +37,7 @@ export class CheckOutPage {
         await this.validateContinueButtonIsHidden(this.billingAddress.root);
 
         if (inStorePickUp) {
-            await this.page.getByRole('checkbox', { name: 'In-Store Pickup' }).check();
+            await this.page.getByRole('checkbox', { name: 'In-Store Pickup' }).click();
             //await this.shippingAddress.selectInstorePicup()
         }
         else {
