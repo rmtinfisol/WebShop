@@ -112,17 +112,7 @@ test.describe('shopping Cart Tests', (page) => {
         //const cartEmpty = await topLevelLinks.isShoppingcartEmpty()
         await clearShoppingCart(page)
 
-        // if (!cartEmpty) {
-        //     await topLevelLinks.clickShoppingCartLink();
-
-        //     const isCartHasProduct = await shoppingCartPage.isShoppingcartEmpty()
-
-        //     if (!isCartHasProduct) {
-        //         await clearShoppingCart(page)
-        //     }
-
-        // }
-
+        
         //click on Apparel category from the left menu
         await addtoCart(page, categoriesLeftMenu, productdetailspage, categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Blue Jeans", "25");
         await addtoCart(page, categoriesLeftMenu, productdetailspage, categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Casual Golf Belt", "25");
@@ -180,28 +170,16 @@ test.describe('shopping Cart Tests', (page) => {
 
         await clearShoppingCart(page)
 
-        // const cartEmpty = await topLevelLinks.isShoppingcartEmpty()
-
-        // if (!cartEmpty) {
-
-        //     const isCartHasProduct = shoppingCartPage.isShoppingcartEmpty()
-
-        //     if (!isCartHasProduct) {
-        //         await clearShoppingCart(page)
-        //     }
-
-        // }
-
-        //click on Apparel category from the left menu
+               //click on Apparel category from the left menu
         await addtoCart(page, categoriesLeftMenu, productdetailspage, categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Blue Jeans", "1");
         // await addtoCart(page, categoriesLeftMenu, productdetailspage, categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Casual Golf Belt", "25");
 
         await topLevelLinks.clickShoppingCartLink();
 
-        await page.locator(shoppingCartPage.termsOfServiceChkBox).check();
+        await page.locator(shoppingCartPage.termsOfServiceChkBox).click();
 
         //await page.locator(shoppingCartPage.checkoutButton).click();
-        await page.getByRole('button', { name: 'checkout' }).click();
+        await page.getByRole('button', { name: /^Checkout$/i }).click();
 
         await page.locator(checkout.addressDropdown).selectOption({ index: 0 });
 
@@ -258,26 +236,15 @@ test.describe('shopping Cart Tests', (page) => {
         await page.goto('https://demowebshop.tricentis.com/')
 
         await clearShoppingCart(page)
-
-        // const cartEmpty = await topLevelLinks.isShoppingcartEmpty()
-
-        // if (!cartEmpty) {
-
-        //     const isCartHasProduct = shoppingCartPage.isShoppingcartEmpty()
-
-        //     if (!isCartHasProduct) {
-        //         await clearShoppingCart(page)
-        //     }
-
-        // }
+       
 
         //click on Apparel category from the left menu
         await addtoCart(page, categoriesLeftMenu, productdetailspage, categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Blue Jeans", "25");
         await topLevelLinks.clickShoppingCartLink()
 
-        await page.locator(shoppingCartPage.termsOfServiceChkBox).check();
+        await page.locator(shoppingCartPage.termsOfServiceChkBox).click();
 
-        await page.getByRole('button', { name: 'Checkout' }).click();
+        await page.getByRole('button', { name: /^Checkout$/i }).click();
 
         //await checkOutPages.billingAddress.selectAddressByIndex(0);
 
