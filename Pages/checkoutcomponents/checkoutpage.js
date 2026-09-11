@@ -34,6 +34,8 @@ export class CheckOutPage {
 
         await this.page.getByRole('button', { name: 'Continue' }).click();
 
+        await this.validateContinueButtonIsHidden(this.billingAddress.root);
+
         if (inStorePickUp) {
             await this.page.getByRole('checkbox', { name: 'In-Store Pickup' }).check();
             //await this.shippingAddress.selectInstorePicup()
@@ -43,6 +45,7 @@ export class CheckOutPage {
         }
 
         await this.page.getByRole('button', { name: 'Continue' }).click();
+        await this.validateContinueButtonIsHidden(this.shippingAddress.root);
 
         
         switch (paymentMethod) {

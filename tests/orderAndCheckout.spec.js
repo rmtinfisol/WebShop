@@ -14,11 +14,19 @@ async function clearShoppingCart(page) {
 
 
     await topLevelLinks.clickShoppingCartLink();
-    await shoppingCartPage.emptyShoppingCart()
 
-    // Verify shopping cart is empty        
+    const cartEmpty = await topLevelLinks.isShoppingcartEmpty();
+
+    if (!cartEmpty) {
+        await shoppingCartPage.emptyShoppingCart()
+    }
+
+    // Verify shopping cart is empty after running emptyShoppingCart()
     const exist = await shoppingCartPage.isShoppingcartEmpty();
     expect(exist).toBeTruthy()
+
+    await page.getByAltText('Tricentis Demo Web Shop').click();
+    
 
 
 }
@@ -75,15 +83,14 @@ test.describe('shopping Cart Tests', (page) => {
         const isUserLoggedIn = await topLevelLinks.isUserLoggedIn()
         expect(isUserLoggedIn).toBeTruthy();
 
-        const cartEmpty = await topLevelLinks.isShoppingcartEmpty()
+        //const cartEmpty = await topLevelLinks.isShoppingcartEmpty()
 
-        // const cartqty = await page.locator(topLevelLinks.shoppingCartQty).innerText()
-        if (!cartEmpty) {
+        //if (!cartEmpty) {
 
             await clearShoppingCart(page)
             //await page.getByAltText('Tricentis Demo Web Shop').click()
 
-        }
+        //}
 
         await addtoCart(page, categoriesLeftMenu, productdetailspage, categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Blue Jeans", "25");
 
@@ -102,17 +109,19 @@ test.describe('shopping Cart Tests', (page) => {
         // Navigate to the homepage and click on the login link
         await page.goto('https://demowebshop.tricentis.com/');
 
-        const cartEmpty = await topLevelLinks.isShoppingcartEmpty()
+        //const cartEmpty = await topLevelLinks.isShoppingcartEmpty()
+        await clearShoppingCart(page)
 
-        if (!cartEmpty) {
+        // if (!cartEmpty) {
+        //     await topLevelLinks.clickShoppingCartLink();
 
-            const isCartHasProduct = shoppingCartPage.isShoppingcartEmpty()
+        //     const isCartHasProduct = await shoppingCartPage.isShoppingcartEmpty()
 
-            if (!isCartHasProduct) {
-                await clearShoppingCart(page)
-            }
+        //     if (!isCartHasProduct) {
+        //         await clearShoppingCart(page)
+        //     }
 
-        }
+        // }
 
         //click on Apparel category from the left menu
         await addtoCart(page, categoriesLeftMenu, productdetailspage, categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Blue Jeans", "25");
@@ -169,18 +178,19 @@ test.describe('shopping Cart Tests', (page) => {
         // Navigate to the homepage and click on the login link
         await page.goto('https://demowebshop.tricentis.com/');
 
+        await clearShoppingCart(page)
 
-        const cartEmpty = await topLevelLinks.isShoppingcartEmpty()
+        // const cartEmpty = await topLevelLinks.isShoppingcartEmpty()
 
-        if (!cartEmpty) {
+        // if (!cartEmpty) {
 
-            const isCartHasProduct = shoppingCartPage.isShoppingcartEmpty()
+        //     const isCartHasProduct = shoppingCartPage.isShoppingcartEmpty()
 
-            if (!isCartHasProduct) {
-                await clearShoppingCart(page)
-            }
+        //     if (!isCartHasProduct) {
+        //         await clearShoppingCart(page)
+        //     }
 
-        }
+        // }
 
         //click on Apparel category from the left menu
         await addtoCart(page, categoriesLeftMenu, productdetailspage, categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Blue Jeans", "1");
@@ -247,17 +257,19 @@ test.describe('shopping Cart Tests', (page) => {
 
         await page.goto('https://demowebshop.tricentis.com/')
 
-       const cartEmpty = await topLevelLinks.isShoppingcartEmpty()
+        await clearShoppingCart(page)
 
-        if (!cartEmpty) {
+        // const cartEmpty = await topLevelLinks.isShoppingcartEmpty()
 
-            const isCartHasProduct = shoppingCartPage.isShoppingcartEmpty()
+        // if (!cartEmpty) {
 
-            if (!isCartHasProduct) {
-                await clearShoppingCart(page)
-            }
+        //     const isCartHasProduct = shoppingCartPage.isShoppingcartEmpty()
 
-        }
+        //     if (!isCartHasProduct) {
+        //         await clearShoppingCart(page)
+        //     }
+
+        // }
 
         //click on Apparel category from the left menu
         await addtoCart(page, categoriesLeftMenu, productdetailspage, categoriesLeftMenu.AvailableCategories.APPAREL_AND_SHOES, "Blue Jeans", "25");
