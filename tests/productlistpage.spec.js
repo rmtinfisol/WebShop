@@ -134,7 +134,7 @@ test("Verify Books list page has three price filters and selecting Under 25 disp
         expect(numPrice).toBeGreaterThan(min)
     })
 
-    page.pause()
+    
 
      
 })

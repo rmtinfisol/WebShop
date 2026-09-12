@@ -17,13 +17,11 @@ export class ProductDetailsPage {
         this.productLists = new ProductLists(this.page)
     
     }
-
     
-
     async addItemsToCart( productCategory, itemtobuy, qty) {
 
         //Clicking on product category
-        await categoriesLeftMenu.selectCategory(productCategory);
+        await this.categoriesLeftMenu.selectCategory(productCategory);
 
         //Add to cart by clicking Add to Cart Button on Product List page
         //let addtoCartButton = await productLists.getAddToCartButtonForAnItem(itemtobuy)
@@ -31,7 +29,7 @@ export class ProductDetailsPage {
 
         //Filter by price
 
-        let filters = await productLists.filtersByPrice('under 25.00')
+        let filters = await this.productLists.filtersByPrice('under 25.00')
         await filters.click();
         await this.page.getByRole('link', { name: "Remove Filter" }).click();
 
@@ -44,11 +42,11 @@ export class ProductDetailsPage {
         //Select the product you want to buy and navigate to Prduct details page.
 
         let selectedProduct;
-        selectedProduct = await productLists.selectProductContainer(itemtobuy)
+        selectedProduct = await this.productLists.selectProductContainer(itemtobuy)
 
-        let actualPrice = await productLists.getActualPrice(itemtobuy)
+        let actualPrice = await this.productLists.getActualPrice(itemtobuy)
 
-        let allActualPrices = await productLists.getAllActualPrices()
+        let allActualPrices = await this.productLists.getAllActualPrices()
 
         await selectedProduct.getByRole('link', { name: itemtobuy, exact: true }).click();
 

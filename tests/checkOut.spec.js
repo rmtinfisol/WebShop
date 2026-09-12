@@ -19,7 +19,9 @@ test('Checkout with Cash on Delivery', async ({ emptyShoppingCart, page }) => {
     const shoppingCartPage = new ShoppingCartPage(page)
     const commonLinks = new CommonLinks(page)
 
-    await productdetailspage.addItemsToCart(commonLinks.categoriesLeftMenu, productlists, commonLinks.categoriesLeftMenu.AvailableCategories.BOOKS, 'Fiction', 5)
+    console.log(commonLinks.categoriesLeftMenu.AvailableCategories.BOOKS);
+
+    await productdetailspage.addItemsToCart(commonLinks.categoriesLeftMenu.AvailableCategories.BOOKS, 'Fiction', 5)
     await commonLinks.topLevelLinks.clickShoppingCartLink();
 
     await page.locator(shoppingCartPage.termsOfServiceChkBox).setChecked(true);
@@ -81,7 +83,7 @@ test('Checkout with Cash on Delivery', async ({ emptyShoppingCart, page }) => {
 
 
 
-    expect(checkOutPage.confirmOrder.confirmOrderDetails).toContainText(
+    await expect(checkOutPage.confirmOrder.confirmOrderDetails).toContainText(
     'John Doe',
             'Credit Card',
             'Next Day Air',

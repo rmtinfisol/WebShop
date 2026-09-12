@@ -4,7 +4,8 @@ export class ConfirmOrder {
     constructor (page){
         this.page = page;
         this.root = page.locator('#opc-confirm_order');
-        this.confirmOrderDetails = page.locator('#checkout-confirm-order-load');
+        //this.confirmOrderDetails = this.root.locator('#checkout-confirm-order-load');
+        this.confirmOrderDetails = this.root.locator('.order-review-data');
         this.confirmOrderButton = this.root.getByRole('button', { name: 'Confirm' });
     }
 
