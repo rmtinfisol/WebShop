@@ -21,54 +21,14 @@
       "sameSite": "None"
     },
     {
-      "name": "__utmt",
-      "value": "1",
-      "domain": ".demowebshop.tricentis.com",
-      "path": "/",
-      "expires": 1789180338,
-      "httpOnly": false,
-      "secure": false,
-      "sameSite": "None"
-    },
-    {
-      "name": "NOPCOMMERCE.AUTH",
-      "value": "AE03A62AEEA4A92CFCB427672FB32E590AAFD1FA8607761B3A2C50B04F998D7DA94856F65CD34F23D7F166416473154F30B07D7EB91983801E6B880A82D38B07BD216B6AAF8CDACDF7221497C4B56111D9498763BF8C791CA0710B9F475FE78D7411EB2A80CB31C96241FCE1EDB53B082CC6EB0298394C053AE8FBDAECFD765D97DAA80561F71AE2E4B5191E2D90CF934065817E7F780F4DE268BA1E0C338166EF6964DC2D5A7386ECBBCD82A8913031",
-      "domain": "demowebshop.tricentis.com",
-      "path": "/",
-      "expires": -1,
-      "httpOnly": true,
-      "secure": false,
-      "sameSite": "None"
-    },
-    {
-      "name": "Nop.customer",
-      "value": "fa8cbd4f-ae87-45e0-9778-f5e99f53c43f",
-      "domain": "demowebshop.tricentis.com",
-      "path": "/",
-      "expires": 1820715982,
-      "httpOnly": true,
-      "secure": false,
-      "sameSite": "None"
-    },
-    {
       "name": "__utma",
-      "value": "78382081.1476898511.1777257466.1788804043.1789179738.8",
+      "value": "78382081.1671016418.1789226799.1789226799.1789226799.1",
       "domain": ".demowebshop.tricentis.com",
       "path": "/",
-      "expires": 1852251982,
+      "expires": 1823786799.573772,
       "httpOnly": false,
       "secure": false,
-      "sameSite": "None"
-    },
-    {
-      "name": "__utmb",
-      "value": "78382081.6.10.1789179738",
-      "domain": ".demowebshop.tricentis.com",
-      "path": "/",
-      "expires": 1789181782,
-      "httpOnly": false,
-      "secure": false,
-      "sameSite": "None"
+      "sameSite": "Lax"
     },
     {
       "name": "__utmc",
@@ -78,17 +38,57 @@
       "expires": -1,
       "httpOnly": false,
       "secure": false,
-      "sameSite": "None"
+      "sameSite": "Lax"
     },
     {
       "name": "__utmz",
-      "value": "78382081.1777257466.1.1.utmcsr=(direct)|utmccn=(direct)|utmcmd=(none)",
+      "value": "78382081.1789226799.1.1.utmcsr=(direct)|utmccn=(direct)|utmcmd=(none)",
       "domain": ".demowebshop.tricentis.com",
       "path": "/",
-      "expires": 1804947982,
+      "expires": 1804994799,
       "httpOnly": false,
       "secure": false,
-      "sameSite": "None"
+      "sameSite": "Lax"
+    },
+    {
+      "name": "__utmt",
+      "value": "1",
+      "domain": ".demowebshop.tricentis.com",
+      "path": "/",
+      "expires": 1789227398,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "NOPCOMMERCE.AUTH",
+      "value": "8D1073CF03EE91C2D894318A3B7AC0D5138C9E8C9A3ECB10818DCCC4D485E6AD4DFFFDD47FCDEF1F7D32FC6A1A035AB22E9F9B638F23CF04F380DA4E7592D45855BBCC0E8BEDE985D2747A3AEE515E3F3E05CA6C0797DFF611F768CBB71C6A1D4D40490E09732BFAEB29E6084A5B1003FA33700455E304C443B2AFCFF908843C82DC029070103D7DC1D937DF8D58D648CC31C47F035DE8260A642A37B6C2A8E45BD198AE2234EB6BB7A5F2B64D4200FC",
+      "domain": "demowebshop.tricentis.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "Nop.customer",
+      "value": "fa8cbd4f-ae87-45e0-9778-f5e99f53c43f",
+      "domain": "demowebshop.tricentis.com",
+      "path": "/",
+      "expires": 1820762799.405928,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "__utmb",
+      "value": "78382081.2.10.1789226799",
+      "domain": ".demowebshop.tricentis.com",
+      "path": "/",
+      "expires": 1789228599,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
     }
   ],
   "origins": []

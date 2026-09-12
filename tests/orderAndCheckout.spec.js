@@ -166,9 +166,16 @@ async function paymentCreditCard(page, checkout) {
 
         //clicking continue button twice for moving to Shipping Address (no instore pickup)
 
-        await page.locator(checkout.billingAddressContinueButton).click();
+        await page.getByRole('button', { name: /^continue$/i }).click();
+        //await page.locator(checkout.billingAddressContinueButton).click();
+        
+        await page.waitForLoadState('networkidle'); 
         //await page.getByRole('input', { value : 'Continue' }).click();
-        await page.locator(checkout.shippingAddressContinueButton).click();
+        
+        //Continue button not getting enabled in Webkit. Additional checks in place.
+        const continueButton = page.getByRole('button', { name: /^continue$/i })
+        await expect(continueButton).toBeEnabled({ timeout: 5000 });
+        await continueButton.click();
 
         //Select shipping method
 
