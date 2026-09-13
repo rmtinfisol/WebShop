@@ -9,7 +9,7 @@ export class PaymentInformation {
         this.creditCardNumber = this.page.getByRole('textbox', { name: 'Card number' });
         this.expirationMonth = this.page.getByRole('combobox', {name: 'Expiration date'});
         this.expirationYear = this.page.locator('#ExpireYear')
-        this.continueButton = this.page.getByRole('button', { name: 'Continue' });
+        this.continueButton = this.page.getByRole('button', { name: /^continue$/i });
         this.cardCode = this.page.getByRole('textbox', { name: 'Card code ' });
         this.backButton = this.page.getByRole('link', { name: 'Back' });
 

@@ -198,9 +198,12 @@ async function paymentCreditCard(page, checkout) {
         const paymentMethod = await checkout.paymentMethodElement("COD");
         await paymentMethod.check();
         await page.locator(checkout.paymentMethodContinueButton).click();
+        await page.waitForLoadState('networkidle'); 
 
         //Payment information
-        await page.locator(checkout.paymentInformationContinueButton).click();
+        //await page.locator(checkout.paymentInformationContinueButton).click();
+        await expect(checkoutpage.paymentInformation.continueButton).toBeEnabled({ timeout: 5000 });
+        await checkoutpage.paymentInformation.continueButton.click();
 
         await page.locator(checkout.confirmContinueButton).click();
         await expect(page.locator('#confirm-order-please-wait')).toBeHidden();
