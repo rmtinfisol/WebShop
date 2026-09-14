@@ -3,7 +3,8 @@ import { test, expect } from "@playwright/test";
 export class PaymentInformation {
     constructor(page) {
         this.page = page;
-        this.screenTitle = this.page.getByRole('heading', { name: 'Payment information' });
+        this.root = this.page.locator('#opc-payment_info');
+        this.screenTitleLocator = this.page.getByRole('heading', { name: 'Payment information' });
         this.creditCardType = this.page.locator('#CreditCardType');
         this.cardHolderName = this.page.getByRole('textbox', { name: 'Cardholder name' });
         this.creditCardNumber = this.page.getByRole('textbox', { name: 'Card number' });
@@ -33,6 +34,12 @@ export class PaymentInformation {
 
         await expect(this.page.locator('#payment-info-please-wait')).toBeHidden();
         
+    }
+
+    async screenTitle(){
+        let screenTitle = await this.root.getByRole('heading', { level: 2 }).textContent()
+        screenTitle = screenTitle.toLowerCase();
+        return screenTitle
     }
 
 }

@@ -20,10 +20,45 @@ export class CheckOutPage {
         this.paymentInformation = new PaymentInformation(this.page);
         this.confirmOrder = new ConfirmOrder(this.page);
         this.orderSuccesspage = new OrderSuccessPage(this.page);
+        
+    }
+
+    async clickContinueButton(pageName){
+
+        await expect(pageName.root).toBeVisible({ timeout: 7000 });
+
+        const screenTitle = await pageName.screenTitle();
+        
+        console.log("current screen title is:", screenTitle);
+
+        //if ((screenTitle === 'confirm order'))  {
+        if (/confirm order/i.test(screenTitle))  {
+        
+
+        await expect (pageName.root.getByRole('button', { name: /^confirm$/i })).toBeEnabled({ timeout: 5000 });
+        await pageName.root.getByRole('button', { name: /^confirm$/i }).click();
+        await this.page.waitForLoadState('networkidle');
+        await expect(pageName.root.getByText(/^Submitting order information$/i)).toBeHidden();
+        return true;
+
+        }
+        else
+            {
+                //await expect (pageName.root.getByRole('button', { name: /^continue$/i })).toBeEnabled({ timeout: 5000 });
+                const continueBtn = pageName.root.getByRole('button', { name: /^continue$/i });
+                
+        await expect (continueBtn).toBeEnabled({ timeout: 5000 });
+        await continueBtn.click();
+        await this.page.waitForLoadState('networkidle');
+        await this.validateContinueButtonIsHidden(pageName);
+        return false;
+        
+
+        }
     }
 
     async validateContinueButtonIsHidden(pageName) {
-        let loadingIndicator = pageName.getByText(/loading next step/i);
+        let loadingIndicator = pageName.root.getByText(/^Loading next step$/i);
         await expect(loadingIndicator).toBeHidden();
     }
 
@@ -32,9 +67,10 @@ export class CheckOutPage {
 
         await this.page.getByRole('combobox').selectOption({ index: addressIndex })
 
-        await this.page.getByRole('button', { name: 'Continue' }).click();
+        await this.clickContinueButton(this.billingAddress)
+        //await this.page.getByRole('button', { name: 'Continue' }).click();
 
-        await this.validateContinueButtonIsHidden(this.billingAddress.root);
+        //await this.validateContinueButtonIsHidden(this.billingAddress.root);
 
         if (inStorePickUp) {
             await this.page.getByRole('checkbox', { name: 'In-Store Pickup' }).click();
@@ -44,39 +80,45 @@ export class CheckOutPage {
             await this.page.getByRole('combobox').selectOption({ index: addressIndex })
         }
 
-        await this.page.getByRole('button', { name: 'Continue' }).click();
-        await this.validateContinueButtonIsHidden(this.shippingAddress.root);
+        await this.clickContinueButton(this.shippingAddress)
+
+        //await this.page.getByRole('button', { name: 'Continue' }).click();
+        //await this.validateContinueButtonIsHidden(this.shippingAddress.root);
 
         
         switch (paymentMethod) {
 
             case 'Cash On Delivery':
-                await this.page.getByRole('radio', { name: /Cash On Delivery/i }).check();
-                await this.page.getByRole('button', { name: 'Continue' }).click();
-                await this.validateContinueButtonIsHidden(this.paymentMethod.root);
-                await expect(this.paymentInformation.screenTitle).toBeVisible();
+                await this.page.getByRole('radio', { name: /Cash On Delivery/i }).click();
+                //await this.page.getByRole('button', { name: 'Continue' }).click();
+                await this.clickContinueButton(this.paymentMethod)
+                //await this.validateContinueButtonIsHidden(this.paymentMethod.root);
+                await expect(this.paymentInformation.screenTitleLocator).toBeVisible();
                 await expect(this.paymentInformation.cashOnDeliveryPaymentInformation).toHaveText(/You will pay by COD/i);
                 break;
             case 'Check / Money Order':
-                await this.page.getByRole('radio', { name: paymentMethod }).check();
-                await this.page.getByRole('button', { name: 'Continue' }).click();
-                await this.validateContinueButtonIsHidden(this.paymentMethod.root);
-                await expect(this.paymentInformation.screenTitle).toBeVisible();
+                await this.page.getByRole('radio', { name: paymentMethod }).click();
+                //await this.page.getByRole('button', { name: 'Continue' }).click();
+                await this.clickContinueButton(this.paymentMethod)
+                //await this.validateContinueButtonIsHidden(this.paymentMethod.root);
+                await expect(this.paymentInformation.screenTitleLocator).toBeVisible();
                 await expect(this.paymentInformation.checkMailOrderPaymentInformation).toBeVisible();
                 break;
             case 'Credit Card':
-                await this.page.getByRole('radio', { name: /Credit Card/i }).check();
-                await this.page.getByRole('button', { name: 'Continue' }).click();
-                await this.validateContinueButtonIsHidden(this.paymentMethod.root);
-                await expect(this.paymentInformation.screenTitle).toBeVisible();
+                await this.page.getByRole('radio', { name: /Credit Card/i }).click();
+                //await this.page.getByRole('button', { name: 'Continue' }).click();
+                await this.clickContinueButton(this.paymentMethod)
+                //await this.validateContinueButtonIsHidden(this.paymentMethod.root);
+                await expect(this.paymentInformation.screenTitleLocator).toBeVisible();
                 await expect(this.paymentInformation.creditCardType).toBeVisible();
                 await this.paymentInformation.paymentviaCreditCard()
                 break;
             case 'Purchase Order':
-                await this.page.getByRole('radio', { name: /Purchase Order/i }).check();
-                await this.page.getByRole('button', { name: 'Continue' }).click();
-                await this.validateContinueButtonIsHidden(this.paymentMethod.root);
-                await expect(this.paymentInformation.screenTitle).toBeVisible();
+                await this.page.getByRole('radio', { name: /Purchase Order/i }).click();
+                //await this.page.getByRole('button', { name: 'Continue' }).click();
+                await this.clickContinueButton(this.paymentMethod)
+                //await this.validateContinueButtonIsHidden(this.paymentMethod.root);
+                await expect(this.paymentInformation.screenTitleLocator).toBeVisible();
                 await expect(this.paymentInformation.purchaseOrder).toBeVisible();
                 break;
 
@@ -88,7 +130,8 @@ export class CheckOutPage {
             expect(await this.confirmOrder.screenTitle()).toBe("confirm order");
 
         } else {
-            await this.page.getByRole('button', { name: 'Continue' }).click();
+            await this.clickContinueButton(this.paymentInformation)
+            //await this.page.getByRole('button', { name: 'Continue' }).click();
         }
 
         await this.confirmOrder.confirmOrderButton.click();

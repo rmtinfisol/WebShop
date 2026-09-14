@@ -17,4 +17,10 @@ export class ShippingAddress {
     async selectInstorePicup() {
         await this.inStorePickUp.click({force: true});
     }
+
+    async screenTitle(){
+        let screenTitle = await this.root.getByRole('heading', { level: 2 }).textContent()
+        screenTitle = screenTitle.toLowerCase();
+        return screenTitle
+    }
 }

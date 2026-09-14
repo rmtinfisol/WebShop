@@ -10,7 +10,7 @@ export class ConfirmOrder {
     }
 
         async screenTitle(){
-        let screenTitle = await this.page.getByRole('heading', { name: 'Confirm Order', level: 2 }).textContent()
+        let screenTitle = await this.root.getByRole('heading', { level: 2 }).textContent()
         screenTitle = screenTitle.toLowerCase();
         return screenTitle
     }

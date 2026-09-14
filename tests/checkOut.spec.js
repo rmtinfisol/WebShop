@@ -26,11 +26,11 @@ test('Checkout with Cash on Delivery', async ({ emptyShoppingCart, page }) => {
 
     await page.locator(shoppingCartPage.termsOfServiceChkBox).setChecked(true);
 
-    await page.getByRole('button', { name: /checkout/i }).click();
+    await page.getByRole('button', { name: /^checkout$/i }).click();
 
     await checkOutPage.billingAddress.verifyDropDownLabelText();
 
-    await page.getByRole("button", { name: /continue/i }).first().click()
+    await page.getByRole("button", { name: /^continue$/i }).first().click()
     //await checkOutPage.billingAddress.billingAddressSelectOption('New Address')
 
     const heading = await page.locator('#opc-shipping').getByRole("heading", { level: 2 }).textContent();
@@ -59,7 +59,7 @@ test('Checkout with Cash on Delivery', async ({ emptyShoppingCart, page }) => {
 
     screenTitle = await checkOutPage.paymentMethod.screenTitle();
 
-    expect(screenTitle).toMatch(/payment method/i);
+    expect(screenTitle).toMatch(/^payment method$/i);
 
     await checkOutPage.paymentMethod.selectPaymentMethod(`Credit Card`);
 

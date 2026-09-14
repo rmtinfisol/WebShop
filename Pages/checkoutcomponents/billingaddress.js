@@ -7,6 +7,7 @@ export class BillingAddress {
         this.root = page.locator('#opc-billing');
         this.addressSelectLabel = this.root.locator('label[for="billing-address-select"]');
         this.addressDropDown = this.root.locator('#billing-address-select');
+        //this.getScreenTitle = this.screenTitle();
     }
 
     async verifyDropDownLabelText(){
@@ -36,5 +37,11 @@ export class BillingAddress {
 
         
 
+    }
+
+    async screenTitle(){
+        let screenTitle = await this.root.getByRole('heading', { level: 2 }).textContent()
+        screenTitle = screenTitle.toLowerCase();
+        return screenTitle
     }
 }
