@@ -11,6 +11,7 @@ export class OrderSuccessPage {
     }
 
     async validateAndExtractOrderNumber () {
+        await expect(this.pageTitle).toBeVisible( {timeout: 5000} );
         await expect(this.pageTitle).toHaveText(/^thank you$/i)
         await expect(this.successMessage).toHaveText(/^Your order has been successfully processed!$/i)
         const orderNumberWithText = await this.orderNumberElement.textContent();
