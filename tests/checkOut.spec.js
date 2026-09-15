@@ -22,9 +22,12 @@ test('Checkout with Cash on Delivery', async ({ emptyShoppingCart, page }) => {
     console.log(commonLinks.categoriesLeftMenu.AvailableCategories.BOOKS);
 
     await productdetailspage.addItemsToCart(commonLinks.categoriesLeftMenu.AvailableCategories.BOOKS, 'Fiction', 5)
-    await commonLinks.topLevelLinks.clickShoppingCartLink();
 
-    await page.locator(shoppingCartPage.termsOfServiceChkBox).setChecked(true);
+    await page.waitForLoadState('networkidle');
+    await commonLinks.topLevelLinks.clickShoppingCartLink();
+    
+
+    await page.locator(shoppingCartPage.termsOfServiceChkBox).click()
 
     await page.getByRole('button', { name: /^checkout$/i }).click();
 

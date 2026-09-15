@@ -11,6 +11,7 @@ export class BillingAddress {
     }
 
     async verifyDropDownLabelText(){
+        await expect(this.root).toBeVisible({ timeout: 5000 })
         const expectedText = "Select a billing address from your address book or enter a new address."
         await expect(this.addressSelectLabel).toHaveText(expectedText);
         

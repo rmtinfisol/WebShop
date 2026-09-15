@@ -13,13 +13,13 @@ export class ProductDetailsPage {
         //this.addtoCartButton = '//div[@class="add-to-cart-panel"]//input[@value="Add to cart"]'
         this.productOverview = '.overview';
         this.productOverviewElement = this.page.locator(this.productOverview);
-        this.addtoCartButton = this.productOverviewElement.getByRole('button', {name: /^Add to cart$/});
+        this.addtoCartButton = this.productOverviewElement.getByRole('button', { name: /^Add to cart$/ });
         this.categoriesLeftMenu = new CategoriesLeftMenu(this.page)
         this.productLists = new ProductLists(this.page)
-    
+
     }
-    
-    async addItemsToCart( productCategory, itemtobuy, qty) {
+
+    async addItemsToCart(productCategory, itemtobuy, qty) {
 
         //Clicking on product category
         await this.categoriesLeftMenu.selectCategory(productCategory);
@@ -53,7 +53,7 @@ export class ProductDetailsPage {
     }
 
     async clickAddToCartButton() {
-              await this.addtoCartButton.click();
+        await this.addtoCartButton.click();
     }
 
 }

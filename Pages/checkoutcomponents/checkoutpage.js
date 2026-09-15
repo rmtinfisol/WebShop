@@ -44,7 +44,7 @@ export class CheckOutPage {
         }
         else
             {
-                //await expect (pageName.root.getByRole('button', { name: /^continue$/i })).toBeEnabled({ timeout: 5000 });
+                await expect (pageName.root.getByRole('button', { name: /^continue$/i })).toBeVisible({ timeout: 5000 });
                 const continueBtn = pageName.root.getByRole('button', { name: /^continue$/i });
                 
         await expect (continueBtn).toBeEnabled({ timeout: 5000 });
