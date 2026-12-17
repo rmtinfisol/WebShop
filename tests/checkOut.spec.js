@@ -1,7 +1,7 @@
-import { test, expect } from '../fixtures/clearShoppingCart'
-//import { TopLevelLinks } from '../Pages/toplevellinks';
+import { test, expect } from '../fixtures/clearShoppingCart';
+import { TopLevelLinks } from '../Pages/toplevellinks';
 import { ShoppingCartPage } from '../Pages/shoppingcartpage';
-//import { CategoriesLeftMenu } from '../Pages/categoriesleftmenu';
+import { CategoriesLeftMenu } from '../Pages/categoriesleftmenu';
 import { ProductDetailsPage } from '../Pages/productdetailspage';
 import { ProductLists } from '../Pages/productlists';
 import { CheckOutPage } from '../Pages/checkoutcomponents/checkoutpage';
@@ -10,12 +10,12 @@ import { CommonLinks } from '../Pages/commonlinks';
 
 test('Checkout with Cash on Delivery', async ({ emptyShoppingCart, page }) => {
 
-    //const topLevelLinks = new TopLevelLinks(page)
+    
    // const categoriesleftmenu = new CategoriesLeftMenu(page)
     const productdetailspage = new ProductDetailsPage(page)
-    const productlists = new ProductLists(page)
+   // const productlists = new ProductLists(page)
     const checkOutPage = new CheckOutPage(page)
-    //const topLevelLinks = new TopLevelLinks(page)
+   // const topLevelLinks = new TopLevelLinks(page)
     const shoppingCartPage = new ShoppingCartPage(page)
     const commonLinks = new CommonLinks(page)
 
