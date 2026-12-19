@@ -1,3 +1,5 @@
+import { fillSecret } from './utils/secretInput';
+
 export class Login {
 
   constructor (page) {
@@ -12,7 +14,7 @@ export class Login {
   async loginUser(email, password) {
     //await this.page.click(this.loginlink);
     await this.page.fill(this.emailInput, email);
-    await this.page.fill(this.passwordInput, password);
+    await fillSecret(this.page, this.passwordInput, password);
     await this.page.click(this.loginButton);
   } 
 }

@@ -1,3 +1,4 @@
+import { fillSecret } from './utils/secretInput';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -44,8 +45,8 @@ export class UserRegistration {
     await this.page.fill(this.firstName, firstName);
     await this.page.fill(this.lastName, lastName);
     await this.page.fill(this.email, email);
-    await this.page.fill(this.password, registrationPassword);
-    await this.page.fill(this.confirmPassword, registrationPassword);
+    await fillSecret(this.page, this.password, registrationPassword);
+    await fillSecret(this.page, this.confirmPassword, registrationPassword);
     await this.page.click(this.registerButton);
   }
 
@@ -68,8 +69,8 @@ export class UserRegistration {
     await this.page.fill(this.firstName, firstName);
     await this.page.fill(this.lastName, lastName);
     await this.page.fill(this.email, email);
-    await this.page.fill(this.password, password);
-    await this.page.fill(this.confirmPassword, password);
+    await fillSecret(this.page, this.password, password);
+    await fillSecret(this.page, this.confirmPassword, password);
     await this.page.click(this.registerButton);
     return { gender, firstName, lastName, email, password: '********' };
   }
