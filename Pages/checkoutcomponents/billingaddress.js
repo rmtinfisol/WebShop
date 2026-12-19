@@ -8,6 +8,27 @@ export class BillingAddress {
         this.addressSelectLabel = this.root.locator('label[for="billing-address-select"]');
         this.addressDropDown = this.root.locator('#billing-address-select');
         //this.getScreenTitle = this.screenTitle();
+
+        // New-address form (shown when the user has no saved address)
+        this.newAddress = {
+            firstName: this.root.locator('#BillingNewAddress_FirstName'),
+            lastName: this.root.locator('#BillingNewAddress_LastName'),
+            country: this.root.locator('#BillingNewAddress_CountryId'),
+            city: this.root.locator('#BillingNewAddress_City'),
+            address1: this.root.locator('#BillingNewAddress_Address1'),
+            zipPostalCode: this.root.locator('#BillingNewAddress_ZipPostalCode'),
+            phoneNumber: this.root.locator('#BillingNewAddress_PhoneNumber'),
+        };
+    }
+
+    async fillNewAddress({ firstName, lastName, country, city, address1, zipPostalCode, phoneNumber }) {
+        await this.newAddress.firstName.fill(firstName);
+        await this.newAddress.lastName.fill(lastName);
+        await this.newAddress.country.selectOption({ label: country });
+        await this.newAddress.city.fill(city);
+        await this.newAddress.address1.fill(address1);
+        await this.newAddress.zipPostalCode.fill(zipPostalCode);
+        await this.newAddress.phoneNumber.fill(phoneNumber);
     }
 
     async verifyDropDownLabelText(){

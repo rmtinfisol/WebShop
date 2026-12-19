@@ -19,7 +19,7 @@ test.describe('Address page tests', () => {
 
         // Navigate to the homepage and click on the register link
         await page.goto('https://demowebshop.tricentis.com/');
-        topLevelLinks.clickRegisterLink();
+        await topLevelLinks.clickRegisterLink();
 
         // Generate random user data and register a new user
 
@@ -46,7 +46,7 @@ test.describe('Address page tests', () => {
 
         await page.locator(addresses.addNewAddressButton).click();
 
-        expect(await page.locator(addresses.myAccountPageHeadingInfo).textContent()).toContain('Add new address');
+        await expect(page.locator(addresses.myAccountPageHeadingInfo)).toContainText('Add new address');
 
         // Fill in the address form and submit
 
@@ -57,7 +57,7 @@ test.describe('Address page tests', () => {
         await addresses.enterNewOrUpdateExistingAddress(addresses.addressData);
 
 
-        expect(await page.locator('.page-title > h1').textContent()).toContain('My account - Addresses');
+        await expect(page.locator('.page-title > h1')).toContainText('My account - Addresses');
 
         const firstAddress = await addresses.getFirstAddressAdded(addresses.addressData);
         await expect(firstAddress).toContainText(addresses.addressData.firstName);
@@ -80,7 +80,7 @@ test.describe('Address page tests', () => {
         const userRegistration = new UserRegistration(page);
 
         await page.goto('https://demowebshop.tricentis.com/');
-        topLevelLinks.clickRegisterLink();
+        await topLevelLinks.clickRegisterLink();
 
          // Generate random user data and register a new user
 
@@ -106,7 +106,7 @@ test.describe('Address page tests', () => {
         //Click on the edit button of the first address 
 
         await page.locator(addresses.addressList).first().locator(addresses.editButton).click();
-        expect(await page.locator('.page-title > h1').textContent()).toContain('Edit address');
+        await expect(page.locator('.page-title > h1')).toContainText('Edit address');
 
         //Edit the address details and save
 

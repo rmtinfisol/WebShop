@@ -56,6 +56,8 @@ export class UserRegistration {
     const lastName = Math.random().toString(36).substring(2, 7);
     const email = `${firstName}.${lastName}@example.com`;
     const password = registrationPassword;
+    //Replace if passwords should be random
+    //const password = `Pw-${Math.random().toString(36).slice(2, 10)}`; 
 
 
     if (gender === "Male") {
@@ -66,8 +68,8 @@ export class UserRegistration {
     await this.page.fill(this.firstName, firstName);
     await this.page.fill(this.lastName, lastName);
     await this.page.fill(this.email, email);
-    await this.page.fill(this.password, registrationPassword);
-    await this.page.fill(this.confirmPassword, registrationPassword);
+    await this.page.fill(this.password, password);
+    await this.page.fill(this.confirmPassword, password);
     await this.page.click(this.registerButton);
     return { gender, firstName, lastName, email, password: '********' };
   }

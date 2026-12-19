@@ -1,9 +1,13 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../fixtures/baseTest';
 import { TopLevelLinks } from '../Pages/toplevellinks';
 import { ProductDetailsPage } from '../Pages/productdetailspage';
 import { ShoppingCartPage } from '../Pages/shoppingcartpage';
 import { CheckOut } from '../Pages/checkout';
 import { CheckOutPage } from '../Pages/checkoutcomponents/checkoutpage';
+
+// The public demo site's product pages can take 20s+ to load (seen in WebKit),
+// so every test in this file gets 60s instead of the default 30s.
+test.describe.configure({ timeout: 60_000 });
 
 async function clearShoppingCart(page) {
 

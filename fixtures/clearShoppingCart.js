@@ -1,4 +1,4 @@
-import { test as base, expect } from '@playwright/test';
+import { test as base, expect } from './baseTest';
 import { TopLevelLinks } from '../Pages/toplevellinks';
 import { ShoppingCartPage } from '../Pages/shoppingcartpage';
 

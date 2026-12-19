@@ -1,5 +1,7 @@
 // @ts-check
+import 'dotenv/config';
 import { defineConfig, devices } from '@playwright/test';
+
 
 /**
  * Read environment variables from file.
@@ -32,8 +34,8 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     //trace: 'on-first-retry',
-    trace: 'on',
-    storageState: 'test_data/authentication.json',
+    trace: 'retain-on-failure',
+    //storageState: 'test_data/authentication.json',
     viewport: { width: 1920, height: 1080 },
   },
 

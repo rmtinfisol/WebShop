@@ -2,13 +2,6 @@ import { test, expect } from "@playwright/test";
 import { Login } from "../Pages/login";
 import { Addresses } from "../Pages/addresses";
 import { TopLevelLinks } from "../Pages/toplevellinks";
-import dotenv from 'dotenv';
-
-dotenv.config();
-
-const WEBSHOP_USER_EMAIL = process.env.WEBSHOP_USER_EMAIL;
-const WEBSHOP_USER_PASSWORD = process.env.WEBSHOP_USER_PASSWORD;
-
 
 test.describe('Login Tests', (page) => {
 
@@ -27,12 +20,12 @@ test.describe('Login Tests', (page) => {
 
         await topLevelLinks.clickLoginLink();
 
-        const username = WEBSHOP_USER_EMAIL;
-        const password = WEBSHOP_USER_PASSWORD;
+        const username = process.env.WEBSHOP_USER_EMAIL;
+        const password = process.env.WEBSHOP_USER_PASSWORD;
 
         await login.loginUser(username, password);
 
-        expect(page.locator(addresses.userAccountinfo)).toHaveText(username);
+        await expect(page.locator(addresses.userAccountinfo)).toHaveText(username);
 
     });
 
@@ -45,14 +38,14 @@ test.describe('Login Tests', (page) => {
         await page.goto('https://demowebshop.tricentis.com/');
         await topLevelLinks.clickLoginLink();
 
-        const username = WEBSHOP_USER_EMAIL;
+        const username = process.env.WEBSHOP_USER_EMAIL;
         const password = 'WrongPassword123';
 
         await login.loginUser(username, password);
 
         // Verify that the error message is displayed
 
-        expect(page.locator(login.loginErrorMessage)).toContainText('Login was unsuccessful. Please correct the errors and try again. The credentials provided are incorrect');
+        await expect(page.locator(login.loginErrorMessage)).toContainText('Login was unsuccessful. Please correct the errors and try again. The credentials provided are incorrect');
 
 
     });
@@ -65,8 +58,8 @@ test.describe('Login Tests', (page) => {
         await page.goto('https://demowebshop.tricentis.com/');
         await topLevelLinks.clickLoginLink();
 
-        const username = WEBSHOP_USER_EMAIL;
-        const password = WEBSHOP_USER_PASSWORD;
+        const username = process.env.WEBSHOP_USER_EMAIL;
+        const password = process.env.WEBSHOP_USER_PASSWORD;
 
         await login.loginUser(username, password);
 
@@ -74,7 +67,7 @@ test.describe('Login Tests', (page) => {
         await topLevelLinks.clickLogOutLink();
 
         // Verify that the user is logged out by checking that the login link is visible again
-        expect(await page.locator(login.loginlink)).toBeVisible();
+        await expect(page.locator(login.loginlink)).toBeVisible();
 
 
 });
