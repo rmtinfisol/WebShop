@@ -15,7 +15,7 @@
       "value": "78382081.1789226799.1.1.utmcsr=(direct)|utmccn=(direct)|utmcmd=(none)",
       "domain": ".demowebshop.tricentis.com",
       "path": "/",
-      "expires": 1813241777,
+      "expires": 1813403538,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
@@ -42,10 +42,10 @@
     },
     {
       "name": "__utma",
-      "value": "78382081.1671016418.1789226799.1789226799.1797473777.2",
+      "value": "78382081.1671016418.1789226799.1797473777.1797635529.3",
       "domain": ".demowebshop.tricentis.com",
       "path": "/",
-      "expires": 1832033777.945388,
+      "expires": 1832195538.282381,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
@@ -55,14 +55,14 @@
       "value": "1",
       "domain": ".demowebshop.tricentis.com",
       "path": "/",
-      "expires": 1797474376,
+      "expires": 1797636129,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
     },
     {
       "name": "NOPCOMMERCE.AUTH",
-      "value": "2FCAC0BF0D7C42EBF1E384DC920CAB658A9AC36C48EEC436D9DC8B48E2BF3A4AF197A5FC3C8C7C7A181F6B85DF3F601172C9579AFF6145865FE3E097DE7CBDCEAFB5DA401B00AAEDCC327ACBBCA1C76B1DD210012E02C746403B5C8583706CFBA8E2FB9AFD88BBDB90C432A08AD583A025F6BF506897F535E960F13EDE874C156DE9E684ACF14C8CA314698C0965B114D4CF6B3430750AC7686319BE9B21DA2064EEF7004D7B9B8FCD9497CAA34D42C8",
+      "value": "2B014FEA849C08DCAA2EA0B1CB13C249C9392D6C54F7A2C241D0A4C590296405BB8CB0D5A999CFAD02909BE1AC05E7651CF7D6B0B8F78D49FA4DC3AE3250B7FBE421F0D7722A2CEE0E87BC7D9004FB08804B63588C2657EEABD3FADF2BC2CA32A1A85386B7739972B142A188896875A4F23F8DD000EF4771EF3287BE4CC064066F3F703B435CB6EFA3D17C32EDE8840CC4E0B2BCFE76C5D6660DC93C7C854E8B",
       "domain": "demowebshop.tricentis.com",
       "path": "/",
       "expires": -1,
@@ -72,20 +72,20 @@
     },
     {
       "name": "Nop.customer",
-      "value": "fa8cbd4f-ae87-45e0-9778-f5e99f53c43f",
+      "value": "b5beaf01-2e6e-474c-b303-2da33d126476",
       "domain": "demowebshop.tricentis.com",
       "path": "/",
-      "expires": 1829009777.659075,
+      "expires": 1829171539.064131,
       "httpOnly": true,
       "secure": false,
       "sameSite": "Lax"
     },
     {
       "name": "__utmb",
-      "value": "78382081.2.10.1797473777",
+      "value": "78382081.2.10.1797635529",
       "domain": ".demowebshop.tricentis.com",
       "path": "/",
-      "expires": 1797475577,
+      "expires": 1797637338,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"

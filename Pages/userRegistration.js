@@ -1,3 +1,11 @@
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+const registrationPassword = process.env.WEBSHOP_USER_PASSWORD;
+if (!registrationPassword) {
+  throw new Error('WEBSHOP_USER_PASSWORD is not set');
+}
 
 export class UserRegistration {
 
@@ -23,7 +31,7 @@ export class UserRegistration {
     firstName: 'John',
     lastName: 'Doe',
     email: 'john.doe1e@example.com',
-    password: 'Password123'
+    password: registrationPassword
   };
 
   async registerNewUser({ gender, firstName, lastName, email, password }) {
@@ -36,8 +44,8 @@ export class UserRegistration {
     await this.page.fill(this.firstName, firstName);
     await this.page.fill(this.lastName, lastName);
     await this.page.fill(this.email, email);
-    await this.page.fill(this.password, password);
-    await this.page.fill(this.confirmPassword, password);
+    await this.page.fill(this.password, registrationPassword);
+    await this.page.fill(this.confirmPassword, registrationPassword);
     await this.page.click(this.registerButton);
   }
 
@@ -47,7 +55,7 @@ export class UserRegistration {
     const firstName = Math.random().toString(36).substring(2, 7);
     const lastName = Math.random().toString(36).substring(2, 7);
     const email = `${firstName}.${lastName}@example.com`;
-    const password = 'Password123';
+    const password = registrationPassword;
 
 
     if (gender === "Male") {
@@ -58,10 +66,10 @@ export class UserRegistration {
     await this.page.fill(this.firstName, firstName);
     await this.page.fill(this.lastName, lastName);
     await this.page.fill(this.email, email);
-    await this.page.fill(this.password, 'Password123');
-    await this.page.fill(this.confirmPassword, 'Password123');
+    await this.page.fill(this.password, registrationPassword);
+    await this.page.fill(this.confirmPassword, registrationPassword);
     await this.page.click(this.registerButton);
-    return { gender, firstName, lastName, email, password };
+    return { gender, firstName, lastName, email, password: '********' };
   }
 
   clickContinueButton() {
